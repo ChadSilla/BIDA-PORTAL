@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.I.D.A. Portal Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+            
+            <div class="d-flex align-items-center">
+                <button class="btn btn-link text-dark d-md-none me-2" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars fa-lg"></i>
+                </button>
+
+                <div class="ms-2">
+                    <h1 class="logo-text">BIDA Portal</h1>
+                    <small id="currentDate" class="d-none d-sm-block">Loading Date...</small>
+                </div>
+            </div>
+
+            <nav class="d-none d-md-flex align-items-center gap-1">
+                <a href="#home" class="nav-link active-link" data-target="home">Home</a>
+                <a href="#services" class="nav-link" data-target="services">Services</a>
+                <a href="#about" class="nav-link" data-target="about">About</a>
+            </nav>
+
+            <div class="d-flex align-items-center gap-3 gap-md-4">
+                
+                <div class="position-relative" style="cursor: pointer;" onclick="toggleNotifications()">
+                    <i class="fas fa-bell fa-lg text-secondary hover-green"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
+                        3
+                    </span>
+                </div>
+
+                <div class="dropdown">
+                    <div class="d-flex align-items-center gap-2" role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                        <i class="fas fa-user-circle fa-2x text-secondary"></i>
+                        <div class="d-none d-lg-block text-end">
+                            <span class="d-block fw-bold" style="font-size: 0.9rem; color: #333;">Juan Dela Cruz</span>
+                            <small style="font-size: 0.75rem; color: #666;">Admin</small>
+                        </div>
+                        <i class="fas fa-chevron-down fa-xs ms-1 text-secondary d-none d-sm-block"></i>
+                    </div>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3 p-2" aria-labelledby="profileDropdown">
+                        <li><h6 class="dropdown-header text-uppercase fw-bold text-muted" style="font-size: 0.75rem;">Account</h6></li>
+                        <li><a class="dropdown-item rounded-2" href="#"><i class="fas fa-user me-2 text-success"></i> My Profile</a></li>
+                        <li><a class="dropdown-item rounded-2" href="settings.html"><i class="fas fa-cog me-2 text-secondary"></i> Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item rounded-2 text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu d-md-none">
+            <a href="#home" class="mobile-link active" onclick="toggleMobileMenu()">Home</a>
+            <a href="#services" class="mobile-link" onclick="toggleMobileMenu()">Services</a>
+            <a href="#about" class="mobile-link" onclick="toggleMobileMenu()">About</a>
+        </div>
+    </header>
+
+    <div id="notifDropdown" class="custom-dropdown d-none">
+        <div class="bg-dark-header d-flex justify-content-between align-items-center p-3">
+            <h5 class="mb-0 text-white">Notifications</h5>
+            <small class="text-white-50" style="cursor: pointer;" onclick="markAllAsRead(event)">Mark all read</small>
+        </div>
+        <div class="notification-list">
+            <div class="notif-item">
+                <div class="d-flex justify-content-between mb-1">
+                    <h6 class="mb-0">System Update</h6>
+                    <small>10m</small>
+                </div>
+                <p class="mb-0">The system will undergo maintenance at 12:00 AM tonight.</p>
+            </div>
+            <div class="notif-item">
+                <div class="d-flex justify-content-between mb-1">
+                    <h6 class="mb-0">New Application</h6>
+                    <small>1h</small>
+                </div>
+                <p class="mb-0">Business Permit #2023-001 requires approval.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="snap-container" id="main-container">
+
+            <section class="page-section hero-section" id="home">
+                <div id="cswdoCarousel" class="carousel slide carousel-fade w-100 h-100" data-bs-ride="carousel" data-bs-interval="5000">
+                    
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#cswdoCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                        <button type="button" data-bs-target="#cswdoCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#cswdoCarousel" data-bs-slide-to="2"></button>
+                    </div>
+
+                    <div class="carousel-inner h-100">
+                        
+                        <div class="carousel-item active h-100">
+                            <div class="hero-layout">
+                                <div class="hero-text">
+                                    <div class="d-flex align-items-center gap-2 mb-3">
+                                        <span class="hero-badge bg-primary text-white">Financial Assistance</span>
+                                        <small class="text-muted fw-bold"><i class="far fa-clock me-1"></i> Posted: Feb 08, 2026</small>
+                                    </div>
+                                    <h1 class="hero-title">AICS Payout Schedule & Requirements</h1>
+                                    <p class="hero-desc">
+                                        The Assistance to Individuals in Crisis Situations (AICS) payout for educational and medical assistance is scheduled for next week. Please prepare your Certificate of Indigency and Valid ID.
+                                    </p>
+                                    <div class="d-flex gap-3">
+                                        <button class="btn btn-success btn-lg rounded-pill px-4 shadow">View Schedule</button>
+                                        <button class="btn btn-outline-dark btn-lg rounded-pill px-4">Download Forms</button>
+                                    </div>
+                                </div>
+                                <div class="hero-image-container">
+                                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80" alt="Social Services" class="hero-image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item h-100">
+                            <div class="hero-layout">
+                                <div class="hero-text">
+                                    <div class="d-flex align-items-center gap-2 mb-3">
+                                        <span class="hero-badge bg-success text-white">Priority Sector</span>
+                                        <small class="text-muted fw-bold"><i class="far fa-clock me-1"></i> Posted: Feb 06, 2026</small>
+                                    </div>
+                                    <h1 class="hero-title">Social Pension for Indigent Seniors</h1>
+                                    <p class="hero-desc">
+                                        Validation for new social pension beneficiaries is now ongoing at the OSCA Office. Ensure your OSCA ID is updated to receive your quarterly stipend.
+                                    </p>
+                                    <button class="btn btn-success btn-lg rounded-pill px-5 shadow">Check List</button>
+                                </div>
+                                <div class="hero-image-container">
+                                    <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80" alt="Senior Citizens" class="hero-image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item h-100">
+                            <div class="hero-layout">
+                                <div class="hero-text">
+                                    <div class="d-flex align-items-center gap-2 mb-3">
+                                        <span class="hero-badge bg-danger text-white">Disaster Response</span>
+                                        <small class="text-muted fw-bold"><i class="far fa-clock me-1"></i> Update: 2 Hours Ago</small>
+                                    </div>
+                                    <h1 class="hero-title">Relief Operations & Evacuation Info</h1>
+                                    <p class="hero-desc">
+                                        CSWDO teams are currently deploying food packs to Floodway Zone 1. Evacuation centers at the City Gym are open and fully operational with medical staff on standby.
+                                    </p>
+                                    <button class="btn btn-danger btn-lg rounded-pill px-5 shadow">Emergency Hotlines</button>
+                                </div>
+                                <div class="hero-image-container">
+                                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80" alt="Relief Operations" class="hero-image">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="carousel-control-prev custom-nav-btn" type="button" data-bs-target="#cswdoCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon bg-success rounded-circle shadow p-3" aria-hidden="true" style="background-size: 50%;"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next custom-nav-btn" type="button" data-bs-target="#cswdoCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon bg-success rounded-circle shadow p-3" aria-hidden="true" style="background-size: 50%;"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+
+                </div>
+            </section>
+        <section class="page-section cards-section" id="services">
+            <div class="cards-container-inner position-relative">
+                
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+                    <h2 class="h2 fw-bold mb-2 mb-md-0 text-success">Online Services</h2>
+                    <small class="text-muted"><i class="fas fa-hand-pointer me-1"></i> Swipe to view more</small>
+                </div>
+
+                <div class="slider-wrapper">
+                    <button class="scroll-btn left-btn d-none d-md-flex" onclick="scrollServices(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="scrolling-cards" id="cardsContainer">
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-user-clock"></i>
+                            <span>Senior Application</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-certificate"></i>
+                            <span>OSCA (Pagpatunay)</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Solo Parent App</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>PhilHealth</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-crutch"></i>
+                            <span>Treatment & Rehab</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>CHED Scholarship</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-bus-alt"></i>
+                            <span>Local Travel Req.</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-birthday-cake"></i>
+                            <span>Nonagenarian Req.</span>
+                        </a>
+                        <a href="#" class="glass-card">
+                            <i class="fas fa-wheelchair"></i>
+                            <span>PWD Application</span>
+                        </a>
+                    </div>
+
+                    <button class="scroll-btn right-btn d-none d-md-flex" onclick="scrollServices(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="page-section" id="about" style="padding: 60px 20px; background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/Image/CityHall.jpg'); background-size: cover; background-position: center;">
+            <div class="container">
+                <h2 class="fw-bold text-white mb-4">About BIDA Portal</h2>
+                <div class="row">
+                    <div class="col-lg-10">
+                        <p class="lead mb-4 text-white">
+                            The CSWDO Digital Portal is a dedicated capstone research project developed by a team of Information Systems students committed to leveraging technology for social good. Designed specifically for the City Social Welfare and Development Office (CSWDO) of Dasmariñas, this platform serves as a centralized, web-based gateway aimed at modernizing service delivery for our community's most vital sectors.
+                        </p>
+                        <p class="lead text-white">
+                            Our research focused on streamlining administrative processes to ensure that Persons with Disabilities (PWDs) and senior citizens can access essential services, resources, and information with greater ease and transparency. By transitioning traditional workflows into a secure digital environment, this project seeks to reduce barriers and enhance the overall efficiency of social welfare programs within the city.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="gov-footer">
+            <div class="footer-top-bar"></div>
+            <div class="container py-5">
+                <div class="row gy-4">
+                    
+                    <div class="col-lg-3 col-md-6 text-center text-md-start">
+                        <div class="seal-container">
+                             <img src="/Image/Republika ng Pilipinas.png" class="ph-seal">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 text-center text-md-start">
+                        <h3 class="footer-logo mb-2">
+                            <span class="text-yellow">B</span><span class="text-danger">IDA</span> 
+                            <span class="text-primary">PORTAL</span>
+                        </h3>                        
+                        <p class="text-light small mb-0">Copyright © 2026</p>
+                        <p class="text-light small">All Rights Reserved</p>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 text-center text-md-start">
+                        <h6 class="text-uppercase fw-bold mb-3 footer-heading">About Us</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="#">About BIDA PORTAL</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">FAQs</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 text-center text-md-start">
+                        <h6 class="text-uppercase fw-bold mb-3 footer-heading">Developed By</h6>
+                        <div class="d-flex justify-content-center justify-content-md-start align-items-center gap-3">
+                             <div class="dict-logo-circle">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div>
+                                <h6 class="m-0 fw-bold text-white" style="font-size: 0.9rem;">KLD STUDENTS</h6>
+                                <small class="text-white-50" style="font-size: 0.7rem;">BSIS301</small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+
+    </div> 
+
+    <div id="chatbot-container" class="chatbot-closed">
+        <div class="chat-header" onclick="toggleChat()">
+            <div class="d-flex align-items-center gap-2">
+                <div class="chat-icon-small"><i class="fas fa-robot"></i></div>
+                <span class="fw-bold text-white">BIDA Assistant</span>
+            </div>
+            <i class="fas fa-chevron-down text-white" id="chat-toggle-icon"></i>
+        </div>
+        
+        <div class="chat-body" id="chat-body">
+            <div class="chat-bubble bot">Hello! I'm your BIDA Assistant. How can I help you today?</div>
+            <div class="chat-options">
+                <button class="chat-opt-btn" onclick="botResponse('aics')">AICS Requirements</button>
+                <button class="chat-opt-btn" onclick="botResponse('pwd')">PWD Application</button>
+                <button class="chat-opt-btn" onclick="botResponse('hours')">Office Hours</button>
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleChatKey(event)">
+            <button onclick="sendUserMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <button id="chat-launcher" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/JS/script.js"></script>
+</body>
+</html>

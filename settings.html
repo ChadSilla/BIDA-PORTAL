@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Settings - BIDA Portal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+            
+            <div class="d-flex align-items-center">
+                <a href="index.html" class="btn btn-link text-dark d-md-none me-2">
+                    <i class="fas fa-arrow-left fa-lg"></i>
+                </a>
+
+                <div class="ms-2">
+                    <h1 class="logo-text">BIDA Portal</h1>
+                    <small id="currentDate" class="d-none d-sm-block">Loading Date...</small>
+                </div>
+            </div>
+
+            <nav class="d-none d-md-flex align-items-center gap-1">
+                <a href="index.html" class="nav-link" data-target="home">Home</a>
+                <a href="index.html#services" class="nav-link" data-target="services">Services</a>
+                <a href="index.html#about" class="nav-link" data-target="about">About</a>
+            </nav>
+
+            <div class="d-flex align-items-center gap-3 gap-md-4">
+                
+                <div class="position-relative" style="cursor: pointer;" onclick="toggleNotifications()">
+                    <i class="fas fa-bell fa-lg text-secondary hover-green"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
+                        3
+                    </span>
+                </div>
+
+                <div class="dropdown">
+                    <div class="d-flex align-items-center gap-2" role="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+                        <i class="fas fa-user-circle fa-2x text-secondary"></i>
+                        <div class="d-none d-lg-block text-end">
+                            <span class="d-block fw-bold" style="font-size: 0.9rem; color: #333;">Juan Dela Cruz</span>
+                            <small style="font-size: 0.75rem; color: #666;">Admin</small>
+                        </div>
+                        <i class="fas fa-chevron-down fa-xs ms-1 text-secondary d-none d-sm-block"></i>
+                    </div>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3 p-2" aria-labelledby="profileDropdown">
+                        <li><h6 class="dropdown-header text-uppercase fw-bold text-muted" style="font-size: 0.75rem;">Account</h6></li>
+                        <li><a class="dropdown-item rounded-2" href="#"><i class="fas fa-user me-2 text-success"></i> My Profile</a></li>
+                        <li><a class="dropdown-item rounded-2 text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu d-md-none">
+            <a href="index.html" class="mobile-link" onclick="toggleMobileMenu()">Home</a>
+            <a href="index.html#services" class="mobile-link" onclick="toggleMobileMenu()">Services</a>
+            <a href="index.html#about" class="mobile-link" onclick="toggleMobileMenu()">About</a>
+            <a href="settings.html" class="mobile-link active" onclick="toggleMobileMenu()">Settings</a>
+        </div>
+    </header>
+
+    <div class="settings-wrapper">
+        <!-- Settings Sidebar -->
+        <aside class="settings-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-universal-access fa-2x mb-3"></i>
+                <h2>Accessibility Settings</h2>
+                <p class="text-muted small">Customize your experience</p>
+            </div>
+            
+            <nav class="settings-nav">
+                <a href="#visual" class="settings-nav-item active" data-tab="visual">
+                    <i class="fas fa-eye"></i>
+                    <span>Visual</span>
+                </a>
+                <a href="#audio" class="settings-nav-item" data-tab="audio">
+                    <i class="fas fa-volume-up"></i>
+                    <span>Audio & Screen Reader</span>
+                </a>
+                <a href="#navigation" class="settings-nav-item" data-tab="navigation">
+                    <i class="fas fa-hand-pointer"></i>
+                    <span>Navigation</span>
+                </a>
+                <a href="#system" class="settings-nav-item" data-tab="system">
+                    <i class="fas fa-cog"></i>
+                    <span>System & Cognitive</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-outline-success w-100 mb-2" onclick="resetAllSettings()">
+                    <i class="fas fa-redo me-2"></i>Reset All
+                </button>
+                <a href="index.html" class="btn btn-success w-100">
+                    <i class="fas fa-home me-2"></i>Back to Home
+                </a>
+            </div>
+        </aside>
+
+        <!-- Settings Content -->
+        <main class="settings-content">
+            
+            <!-- Preview Box -->
+            <div class="preview-box" id="previewBox">
+                <h5><i class="fas fa-eye me-2"></i>Live Preview</h5>
+                <div class="preview-content">
+                    <h4 class="preview-title">Sample Heading Text</h4>
+                    <p class="preview-text">This is sample paragraph text to demonstrate how your settings will affect the content. The quick brown fox jumps over the lazy dog.</p>
+                    <button class="btn btn-success preview-btn">Sample Button</button>
+                </div>
+            </div>
+
+            <!-- Visual Settings -->
+            <section id="visual" class="settings-section active">
+                <div class="section-header">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visual Adjustments</h3>
+                </div>
+
+                <!-- Font Scaling -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="fontScale">
+                            <i class="fas fa-text-height me-2"></i>Font Scaling
+                        </label>
+                        <p class="setting-desc">Scale text size globally (100% - 200%)</p>
+                    </div>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" id="fontScale" min="100" max="200" value="100" class="accessibility-slider">
+                            <span class="slider-value" id="fontScaleValue">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High Contrast -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="contrastMode">
+                            <i class="fas fa-adjust me-2"></i>High Contrast Mode
+                        </label>
+                        <p class="setting-desc">Choose a color scheme for better visibility</p>
+                    </div>
+                    <div class="setting-control">
+                        <div class="btn-group-contrast" role="group" aria-label="Contrast modes">
+                            <button class="contrast-btn active" data-contrast="default" onclick="setContrastMode('default')">
+                                <i class="fas fa-sun"></i> Default
+                            </button>
+                            <button class="contrast-btn" data-contrast="high" onclick="setContrastMode('high')">
+                                <i class="fas fa-moon"></i> High Contrast
+                            </button>
+                            <button class="contrast-btn" data-contrast="grayscale" onclick="setContrastMode('grayscale')">
+                                <i class="fas fa-adjust"></i> Grayscale
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Spacing - Line Height -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="lineHeight">
+                            <i class="fas fa-align-left me-2"></i>Line Spacing
+                        </label>
+                        <p class="setting-desc">Adjust space between lines of text</p>
+                    </div>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" id="lineHeight" min="1.5" max="2.5" step="0.1" value="1.5" class="accessibility-slider">
+                            <span class="slider-value" id="lineHeightValue">1.5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Spacing - Letter Spacing -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="letterSpacing">
+                            <i class="fas fa-text-width me-2"></i>Letter Spacing
+                        </label>
+                        <p class="setting-desc">Adjust space between letters</p>
+                    </div>
+                    <div class="setting-control">
+                        <div class="slider-container">
+                            <input type="range" id="letterSpacing" min="0" max="5" step="0.5" value="0" class="accessibility-slider">
+                            <span class="slider-value" id="letterSpacingValue">0px</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Audio & Screen Reader Settings -->
+            <section id="audio" class="settings-section">
+                <div class="section-header">
+                    <i class="fas fa-volume-up"></i>
+                    <h3>Audio & Screen Reading</h3>
+                </div>
+
+                <!-- ARIA Labels -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="ariaLabels">
+                            <i class="fas fa-braille me-2"></i>Enhanced Screen Reader
+                        </label>
+                        <p class="setting-desc">Add descriptive labels to icons and buttons for screen readers</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="ariaLabels" onchange="toggleAriaLabels()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Text to Speech Toggle -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="textToSpeech">
+                            <i class="fas fa-comment-dots me-2"></i>Text-to-Speech (TTS)
+                        </label>
+                        <p class="setting-desc">Read text aloud when hovering over elements</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="textToSpeech" onchange="toggleTextToSpeech()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TTS Test Button -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label>
+                            <i class="fas fa-volume-up me-2"></i>Test Voice
+                        </label>
+                        <p class="setting-desc">Test your browser's speech synthesis</p>
+                    </div>
+                    <div class="setting-control">
+                        <button class="btn btn-outline-success btn-lg" onclick="testTTS()">
+                            <i class="fas fa-play me-2"></i>Test Voice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Audio Cues -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="audioCues">
+                            <i class="fas fa-music me-2"></i>Audio Cues
+                        </label>
+                        <p class="setting-desc">Play sound feedback for actions (success/error)</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="audioCues" onchange="toggleAudioCues()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Settings -->
+            <section id="navigation" class="settings-section">
+                <div class="section-header">
+                    <i class="fas fa-hand-pointer"></i>
+                    <h3>Navigation & Motor Support</h3>
+                </div>
+
+                <!-- Focus Indicator -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="focusIndicator">
+                            <i class="fas fa-border-all me-2"></i>High-Visibility Focus
+                        </label>
+                        <p class="setting-desc">Show a 4px dashed border when using keyboard (Tab)</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="focusIndicator" onchange="toggleFocusIndicator()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Click Assistance -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="clickAssistance">
+                            <i class="fas fa-mouse-pointer me-2"></i>Enlarge Buttons
+                        </label>
+                        <p class="setting-desc">Increase button size to at least 48x48px for easier clicking</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="clickAssistance" onchange="toggleClickAssistance()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System & Cognitive Settings -->
+            <section id="system" class="settings-section">
+                <div class="section-header">
+                    <i class="fas fa-cog"></i>
+                    <h3>System & Cognitive Support</h3>
+                </div>
+
+                <!-- Extended Timeout -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="extendedTimeout">
+                            <i class="fas fa-clock me-2"></i>Extended Session Timeout
+                        </label>
+                        <p class="setting-desc">Prevent automatic logout for 20 minutes (instead of 5)</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="extendedTimeout" onchange="toggleExtendedTimeout()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Guided Help -->
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="guidedHelp">
+                            <i class="fas fa-question-circle me-2"></i>Show Helper Text
+                        </label>
+                        <p class="setting-desc">Display explanatory text under form inputs and icons</p>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="guidedHelp" onchange="toggleGuidedHelp()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="notifDropdown" class="custom-dropdown d-none">
+        <div class="bg-dark-header d-flex justify-content-between align-items-center p-3">
+            <h5 class="mb-0 text-white">Notifications</h5>
+            <small class="text-white-50" style="cursor: pointer;" onclick="markAllAsRead(event)">Mark all read</small>
+        </div>
+        <div class="notification-list">
+            <div class="notif-item">
+                <div class="d-flex justify-content-between mb-1">
+                    <h6 class="mb-0">System Update</h6>
+                    <small>10m</small>
+                </div>
+                <p class="mb-0">The system will undergo maintenance at 12:00 AM tonight.</p>
+            </div>
+            <div class="notif-item">
+                <div class="d-flex justify-content-between mb-1">
+                    <h6 class="mb-0">New Application</h6>
+                    <small>1h</small>
+                </div>
+                <p class="mb-0">Business Permit #2023-001 requires approval.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/JS/script.js"></script>
+</body>
+</html>
